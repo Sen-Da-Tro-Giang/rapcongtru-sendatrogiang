@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>🎤 Rap Cộng Trừ 🎤</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: url('vuon.png') no-repeat center center fixed;
+        background-size: cover;
+        font-family: Arial, sans-serif;
+        color: white;
+        text-align: center;
+        overflow: hidden;
+    }
+    #menu, #game { display: none; }
+    .menu-row { margin-top: 30px; }
+    button {
+        font-size: 24px;
+        padding: 10px 20px;
+        margin: 10px;
+        border: none;
+        border-radius: 8px;
+        background: rgba(0,0,0,0.6);
+        color: white;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+    button:hover { background: rgba(255,165,0,0.8); }
+
+    #big-text {
+        margin-top: 200px;
+        display: none;
+        font-family: 'Baloo 2', cursive;
+        text-align: center;
+    }
+    #part1, #part2, #answer {
+        display: inline-block;
+        font-size: 220px;
+        font-weight: bold;
+        font-family: 'Baloo 2', cursive;
+        vertical-align: middle;
+        text-shadow:
+            -3px -3px 0 #fff,
+             3px -3px 0 #fff,
+            -3px  3px 0 #fff,
+             3px  3px 0 #fff,
+             0px  3px 0 #fff,
+             3px  0px 0 #fff,
+             -3px  0px 0 #fff,
+             0px -3px 0 #fff;
+    }
+    #part1 { min-width: 250px; font-size: 350px; color: #ff3b00; }
+    #part2 { min-width: 400px; font-size: 150px; color: #FFA500; }
+    #answer { min-width: 250px; font-size: 350px; color: #A020F0; }
+
+    #part1.info-text { font-size: 200px; margin-top: 70px; }
+
+    #backBtn {
+        position: absolute; top: 20px; right: 20px;
+        font-size: 20px; padding: 10px 15px;
+        background: red; color: white;
+        border: none; border-radius: 8px;
+        cursor: pointer; display: none;
+    }
+    #backBtn:hover { background: gold; color: red; transform: scale(1.3); transition: all 0.3s ease; }
+
+    #countdown {
+        position: absolute;
+        top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 250px;
+        font-weight: bold;
+        color: yellow;
+        text-shadow: 3px 3px 0 black;
+        display: none;
+        z-index: 10;
+    }
+
+    @keyframes zoom-pulse {
+        0%,100% { transform: scale(1);}
+        50% { transform: scale(1.5);}
+    }
+    .pulse { animation: zoom-pulse 1s ease-in-out 3; }
+</style>
+</head>
+<body>
+
+<div id="menu">
+    <h1>🎤 Rap Cộng Trừ 🎤</h1>
+    <div class="menu-row">
+        <button onclick="startGame('cong',1)">1 +</button>
+        <button onclick="startGame('cong',2)">2 +</button>
+        <button onclick="startGame('cong',3)">3 +</button>
+        <button onclick="startGame('cong',4)">4 +</button>
+        <button onclick="startGame('cong',5)">5 +</button>
+        <button onclick="startGame('cong',6)">6 +</button>
+        <button onclick="startGame('cong',7)">7 +</button>
+        <button onclick="startGame('cong',8)">8 +</button>
+        <button onclick="startGame('cong',9)">9 +</button>
+    </div>
+    <div class="menu-row">
+        <button onclick="startGame('tru',2)">2 -</button>
+        <button onclick="startGame('tru',3)">3 -</button>
+        <button onclick="startGame('tru',4)">4 -</button>
+        <button onclick="startGame('tru',5)">5 -</button>
+        <button onclick="startGame('tru',6)">6 -</button>
+        <button onclick="startGame('tru',7)">7 -</button>
+        <button onclick="startGame('tru',8)">8 -</button>
+        <button onclick="startGame('tru',9)">9 -</button>
+        <button onclick="startGame('tru',10)">10 -</button>
+    </div>
+</div>
+
+<div id="game">
+    <button id="backBtn" onclick="goBack()">QUAY LẠI</button>
+    <div id="big-text">
+        <span id="part1"></span>
+        <span id="part2"></span>
+        <span id="answer"></span>
+    </div>
+    <div id="countdown"></div>
+</div>
+<div id="author" style="
+      position: fixed;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 12px;
+      padding: 10px 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      font-family: sans-serif;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 999;
+color: black; /* <-- thêm dòng này */
+    ">
+      <span>Tạo bởi Sen Đá Trợ Giảng</span>
+      <a href="https://www.facebook.com/SenDaTroGiang?locale=vi_VN" title="Facebook">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Facebook_icon.svg" alt="Facebook" style="width: 20px; height: 20px;">
+      </a>
+    </div>
+</div>
+
+<div id="game">
+    <button id="backBtn" onclick="goBack()">QUAY LẠI</button>
+    <div id="big-text">
+        <span id="part1"></span>
+        <span id="part2"></span>
+        <span id="answer"></span>
+    </div>
+    <div id="countdown"></div>
+</div>
+
+<audio id="bgMusic" src="nhac.mp3" loop></audio>
+<audio id="pocSound" src="poc.mp3"></audio>
+<script src="game.js"></script>
+
+</body>
+</html>
